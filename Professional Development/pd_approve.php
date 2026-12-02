@@ -55,8 +55,8 @@ if (!isActionAccessible($guid, $connection2, '/modules/Professional Development/
         } else if ($approval->isNotEmpty()) {
             $page->addMessage(__('You have already approved this trip, it is currently awaiting Head approval.'));
             renderRequest($container, $professionalDevelopmentRequestID, false);
-        } else if ($request['status'] == 'Rejected') {
-            $page->addMessage(__('This trip has been rejected. No further edits or approval can be made to it.'));
+        } else if (in_array($request['status'], ['Rejected', 'Cancelled'])) {
+            $page->addMessage(__('This trip has been {status}. No further edits or approval can be made to it.', ['status' => __(strtolower($request['status']))]));
         } else if ($request['status'] != 'Approved') {
             $page->addError(__('You do not have access to this action.'));
         }

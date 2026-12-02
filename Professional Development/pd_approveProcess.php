@@ -190,6 +190,16 @@ if (!isActionAccessible($guid, $connection2, '/modules/Professional Development/
                 if ($owner != $gibbonPersonID) {
                     $notificationSender->addNotification($owner, __('Your PD request has been rejected by {person}. Please see their comments for more details.', ['person' => $personName]).$commentText, $moduleName, $notificationURL);
                 }
+            } else if ($requestStatus == 'Cancellation') {
+                if (!$requestsGateway->update($professionalDevelopmentRequestID, ['status' => 'Cancelled'])) {
+                    $URL .= '&return=error2';
+                    header("Location: {$URL}");
+                    exit();
+                }
+
+                if ($owner != $gibbonPersonID) {
+                    $notificationSender->addNotification($owner, __('Your PD request has been cancelled by {person}. Please see their comments for more details.', ['person' => $personName]).$commentText, $moduleName, $notificationURL);
+                }
             } else if ($requestStatus == 'Comment') {
                 requestCommentNotifications($professionalDevelopmentRequestID, $gibbonPersonID, $personName, $requestLogGateway, $pdRequest, $comment, $notificationSender);
             } else {

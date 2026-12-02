@@ -467,7 +467,7 @@ function renderRequest(ContainerInterface $container, $professionalDevelopmentRe
         $row = $form->addRow();
             $row->addLabel('requestStatusLabel', __('Update the Request Status'));
             $row->addSelect('requestStatus')
-                ->fromArray(['Approval', 'Rejection', 'Comment']);
+                ->fromArray(['Approval', 'Rejection', 'Comment', 'Cancellation']);
     }
 
     if (!$readOnly) {

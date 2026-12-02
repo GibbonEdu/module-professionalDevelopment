@@ -143,10 +143,10 @@ if (!isActionAccessible($guid, $connection2, '/modules/Professional Development/
         return $row;
     });
 
-    $filters = array_reduce(getStatuses(), function($filters, $status) {
-        $filters['status::' . $status] = __('Status') . ': ' . __($status);
+    $filters = array_reduce(getStatuses(), function ($filters, $status) {
+        $filters['status:' . $status] = __('Status') . ': ' . __($status);
         return $filters;
-    });
+    }, []);
     
     $table->addMetaData('post', ['gibbonSchoolYearID' => $gibbonSchoolYearID]);
     $table->addMetaData('filterOptions', $filters);

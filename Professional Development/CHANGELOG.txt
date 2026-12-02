@@ -18,6 +18,11 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 CHANGELOG
 =========
+
+v0.1.12
+-------
+Added the ability for approvers to cancel a PD request, with a matching log entry and notification
+
 v0.1.11
 -------
 Added Professional Development Budget setting (gibbonFinanceBudgetID)
