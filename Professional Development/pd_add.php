@@ -197,7 +197,6 @@ if (!isActionAccessible($guid, $connection2, '/modules/Professional Development/
         'sortable' => true,
         'orderName' => 'participantOrder',
         'uniqueID' => 'professionalDevelopmentRequestPersonID',
-        'primaryInput' => 'gibbonPersonID',
         ])
     ->addToolInput($addParticipantBlockButton);
 
@@ -246,7 +245,6 @@ if (!isActionAccessible($guid, $connection2, '/modules/Professional Development/
                     'sortable' => true,
                     'orderName' => 'costOrder',
                     'uniqueID' => 'professionalDevelopmentRequestCostID',
-                    'primaryInput' => 'title',
                 ])
                 ->addToolInput($addCostBlockButton);
     
@@ -315,6 +313,7 @@ if (!isActionAccessible($guid, $connection2, '/modules/Professional Development/
                 'cost'        => $cost['cost'],
                 'quantity'    => $cost['quantity'],
                 'professionalDevelopmentRequestCostID' => $cost['professionalDevelopmentRequestCostID'],
+                'primaryInput' => $cost['cost'],
             ]);
          }
 
@@ -350,8 +349,7 @@ if (!isActionAccessible($guid, $connection2, '/modules/Professional Development/
     } else if (!$edit && $highestAddAction == 'New Application_my') {
         $participantBlocks->addBlock('', [
             'gibbonPersonID' => $session->get('gibbonPersonID'),
-            'professionalDevelopmentRequestPersonID' => '',
-            'primaryInput' => Format::name('', $session->get('preferredName'), $session->get('surname'), 'Staff', false, true),
+            'professionalDevelopmentRequestPersonID' => ''
         ]);
     }
 
